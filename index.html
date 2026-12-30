@@ -1,0 +1,424 @@
+<title>The Fresh Start Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper: #f3f2ea;
+    --surface: #fdfcf7;
+    --surface-2: #ece9de;
+    --ink: #24302a;
+    --ink-soft: #566057;
+    --ink-faint: #828c81;
+    --teal: #1f6f5c;
+    --teal-strong: #154d40;
+    --gold: #b97f24;
+    --gold-soft: #e8d2a3;
+    --rust: #a84a2a;
+    --line: #dcdac9;
+    --line-strong: #c7c4ac;
+    --shadow: rgba(36,48,42,0.08);
+    --chip-bg: #e9eee4;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper: #171c18;
+      --surface: #1f2520;
+      --surface-2: #272e27;
+      --ink: #e7e9e0;
+      --ink-soft: #b2b9ab;
+      --ink-faint: #828c7e;
+      --teal: #5fb79e;
+      --teal-strong: #7ccbb3;
+      --gold: #dcae55;
+      --gold-soft: #4a3f23;
+      --rust: #d97c57;
+      --line: #343c35;
+      --line-strong: #434d42;
+      --shadow: rgba(0,0,0,0.4);
+      --chip-bg: #2a3327;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper: #171c18;
+    --surface: #1f2520;
+    --surface-2: #272e27;
+    --ink: #e7e9e0;
+    --ink-soft: #b2b9ab;
+    --ink-faint: #828c7e;
+    --teal: #5fb79e;
+    --teal-strong: #7ccbb3;
+    --gold: #dcae55;
+    --gold-soft: #4a3f23;
+    --rust: #d97c57;
+    --line: #343c35;
+    --line-strong: #434d42;
+    --shadow: rgba(0,0,0,0.4);
+    --chip-bg: #2a3327;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Work Sans", -apple-system, "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection{ background: var(--gold-soft); color: var(--ink); }
+  a{ color: var(--teal-strong); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover{ text-decoration-color: currentColor; }
+  a:focus-visible, button:focus-visible, summary:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+
+  h1,h2,h3{ font-family: "Lora", Georgia, serif; color: var(--ink); text-wrap: balance; font-weight: 600; line-height: 1.2; }
+
+  .shell{ max-width: 780px; margin: 0 auto; padding: 0 22px 110px; }
+
+  /* Cover */
+  .cover{ padding: 56px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  .eyebrow{
+    font-size: 12.5px; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--teal-strong); font-weight: 600; display:flex; align-items:center; gap:10px; margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:""; display:inline-block; width:24px; height:1px; background: var(--teal-strong); }
+  .cover h1{ font-size: clamp(2rem, 5vw, 2.9rem); margin: 0 0 10px; letter-spacing: -.01em; }
+  .cover .dek{ font-size: 1.1rem; color: var(--ink-soft); max-width: 600px; margin: 0; }
+  .meta{ margin-top: 26px; font-size: 13.5px; color: var(--ink-faint); }
+
+  .intro{ font-size: 1.05rem; color: var(--ink-soft); max-width: 640px; margin: 0 0 40px; }
+  .intro strong{ color: var(--ink); }
+
+  /* Start-now box */
+  .start-box{
+    background: var(--teal-strong); color: #fbf9f1; border-radius: 14px;
+    padding: 28px 30px; margin: 0 0 44px;
+  }
+  .start-box h2{ color: #fff; margin: 2px 0 6px; font-size: 1.45rem; }
+  .start-box p.lede{ opacity: .92; margin: 0 0 18px; max-width: 560px; }
+  .start-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .start-list li{ display: grid; grid-template-columns: 26px 1fr; gap: 12px; }
+  .start-list .n{
+    width: 24px; height: 24px; border-radius: 50%; background: var(--gold);
+    color: #2a1d08; font-weight: 700; font-size: 13px; display:flex; align-items:center; justify-content:center;
+  }
+  .start-list .t{ font-weight: 600; }
+  .start-list .d{ font-weight: 400; opacity: .9; font-size: .94rem; margin-top: 2px; }
+  .start-list a{ color: #fff; text-decoration-color: rgba(255,255,255,.5); }
+
+  /* TOC */
+  .toc{ background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-bottom: 48px; }
+  .toc p{ font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px; font-weight: 600; }
+  .toc ol{ list-style: none; margin:0; padding:0; columns: 2; column-gap: 24px; counter-reset: toc; }
+  .toc li{ counter-increment: toc; break-inside: avoid; margin-bottom: 8px; }
+  .toc a{ font-size: 14.5px; color: var(--ink-soft); text-decoration: none; display:flex; gap:9px; }
+  .toc a:hover{ color: var(--teal-strong); }
+  .toc a::before{ content: counter(toc, decimal-leading-zero); font-size: 12px; color: var(--gold); font-weight:700; flex-shrink:0; }
+
+  /* Sections */
+  section{ margin-bottom: 56px; scroll-margin-top: 20px; }
+  .sec-head{ display:flex; align-items:baseline; gap:12px; margin-bottom: 6px; flex-wrap:wrap; }
+  .sec-num{ font-family:"Lora",serif; font-style:italic; color: var(--gold); font-size: 1.1rem; }
+  section > h2{ font-size: 1.55rem; margin: 0; }
+  .sec-sub{ color: var(--ink-soft); font-size: .98rem; max-width: 600px; margin: 8px 0 24px; }
+
+  /* Program card */
+  .prog{ border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .prog-head{ display:flex; justify-content:space-between; align-items:flex-start; gap: 14px; margin-bottom:8px; flex-wrap:wrap; }
+  .prog h3{ font-size: 1.12rem; margin: 0; }
+  .prog .tag{
+    font-size: 11px; font-weight: 700; letter-spacing:.04em; text-transform: uppercase;
+    background: var(--chip-bg); color: var(--teal-strong); border-radius: 100px; padding: 4px 11px; white-space: nowrap;
+  }
+  .prog .tag.money{ color: var(--teal-strong); }
+  .prog .tag.training{ color: var(--gold); background: var(--gold-soft); }
+  .prog p{ margin: 0 0 10px; font-size: .96rem; color: var(--ink-soft); }
+  .prog .row{ display:grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: .9rem; margin-bottom: 6px; }
+  .prog .row .k{ color: var(--ink-faint); font-weight: 600; }
+  .prog .row .v{ color: var(--ink); }
+  .prog .apply{
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: .92rem;
+  }
+  .prog .apply strong{ color: var(--teal-strong); }
+
+  .note{
+    border-left: 3px solid var(--gold); background: var(--surface-2);
+    border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 14px 0 0; font-size: .92rem; color: var(--ink-soft);
+  }
+  .note strong{ color: var(--ink); }
+  .note.skip{ border-left-color: var(--rust); }
+
+  /* fill-in */
+  .fillin{
+    display:inline-block; border-bottom: 1.5px dotted var(--line-strong); min-width: 160px; color: var(--ink-faint); font-style: italic;
+  }
+
+  /* Contact sheet */
+  .contact-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 14px; margin: 20px 0; }
+  .contact-card{ background: var(--surface); border:1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .contact-card .who{ font-weight:700; font-size:.98rem; margin-bottom:4px; }
+  .contact-card .what{ font-size:.85rem; color: var(--ink-soft); margin-bottom:8px; }
+  .contact-card .how{ font-size:.95rem; font-weight:600; color: var(--teal-strong); }
+
+  footer{ border-top: 1px solid var(--line); padding-top: 26px; margin-top: 70px; }
+  footer p{ color: var(--ink-faint); font-size: .85rem; max-width: 620px; }
+
+  .closing{
+    background: var(--surface); border: 1px solid var(--gold-soft); border-radius: 14px;
+    padding: 26px 28px; margin: 10px 0 40px; font-size: 1.02rem; color: var(--ink-soft);
+  }
+  .closing strong{ color: var(--ink); }
+
+  @media (max-width: 620px){
+    .toc ol{ columns: 1; }
+    .prog .row{ grid-template-columns: 90px 1fr; }
+  }
+</style>
+
+<div class="shell">
+
+  <div class="cover">
+    <div class="eyebrow">For getting back on your feet · North Carolina</div>
+    <h1>The Fresh Start Plan</h1>
+    <p class="dek">Every real program you can apply for right now — money to cover food and bills, free job training, health coverage for you and the kids, and real pressure on child support enforcement. You don't have to use all of it. Start with the first section.</p>
+    <p class="meta">Prepared December 2026 · North Carolina programs, current rules and dollar amounts</p>
+  </div>
+
+  <p class="intro">You were a full-time parent and partner for 20 years — that's real work, it just doesn't come with a paycheck or a résumé line. The programs below exist exactly for situations like this: a parent suddenly on their own with kids to support and no recent paycheck to point to. Several of them specifically use the term <strong>"displaced homemaker"</strong> for your situation — that's not a judgment, it's a legal category that unlocks real funding most people never hear about. This isn't permanent. It's a bridge.</p>
+
+  <div class="start-box">
+    <h2>Start this week</h2>
+    <p class="lede">Five phone calls / visits, in order. Everything else in this document can wait until these are moving.</p>
+    <ol class="start-list">
+      <li><span class="n">1</span><div><div class="t">Go to Nash County DSS (or <a href="https://epass.nc.gov" target="_blank" rel="noopener">epass.nc.gov</a>) and apply for everything at once</div><div class="d">120 W Washington St, Nashville, NC 27856 · 252-459-9818. Food assistance, Medicaid, cash assistance, and heating help are all handled by this <em>same</em> office — one visit covers all four applications.</div></div></li>
+      <li><span class="n">2</span><div><div class="t">Call NC Child Support Services and open/escalate enforcement</div><div class="d">If there's already an order and he's not paying, NC can suspend his driver's license and any professional license at 90 days past due, garnish wages, intercept tax refunds, and refer him for contempt. <a href="https://ncchildsupport.ncdhhs.gov" target="_blank" rel="noopener">ncchildsupport.ncdhhs.gov</a></div></div></li>
+      <li><span class="n">3</span><div><div class="t">Call your nearest NCWorks Career Center and say the words "displaced homemaker"</div><div class="d">That phrase is your key to federally funded job training (tuition, books, supplies, even transportation) — most people qualify for this and never ask. Find a center: <a href="https://www.ncworks.gov" target="_blank" rel="noopener">ncworks.gov</a></div></div></li>
+      <li><span class="n">4</span><div><div class="t">Call Legal Aid of North Carolina — 1-866-219-5262</div><div class="d">Free help with child support, temporary spousal support, and the fee waiver that lets her file in court with no money up front — see Section Six, this matters a lot in her situation.</div></div></li>
+      <li><span class="n">5</span><div><div class="t">Dial 211 today for anything urgent right now</div><div class="d">Food banks, emergency rent/utility help, and local charity assistance while the bigger applications process — this is the fastest help available.</div></div></li>
+    </ol>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <p>In this guide</p>
+    <ol>
+      <li><a href="#money">Money to live on now</a></li>
+      <li><a href="#health">Health coverage</a></li>
+      <li><a href="#training">Job training — paid for</a></li>
+      <li><a href="#housing">Housing &amp; utilities</a></li>
+      <li><a href="#kids">Help for the kids directly</a></li>
+      <li><a href="#legal">Free legal help</a></li>
+      <li><a href="#other">Phone &amp; other savings</a></li>
+      <li><a href="#skip">What doesn't apply (save your time)</a></li>
+      <li><a href="#contacts">Quick-reference phone numbers</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 MONEY -->
+  <section id="money">
+    <div class="sec-head"><span class="sec-num">One</span><h2>Money to live on now</h2></div>
+    <p class="sec-sub">These replace income directly — food, cash, and the money he owes you both.</p>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Food and Nutrition Services (SNAP / "food stamps")</h3><span class="tag money">Monthly benefit</span></div>
+      <p>Put onto an EBT card every month, usable like a debit card at any grocery store for food.</p>
+      <div class="row"><span class="k">Who qualifies</span><span class="v">A household of 3 (you + 2 kids) earning under roughly $4,554/month gross — almost certainly yes right now.</span></div>
+      <div class="row"><span class="k">What you get</span><span class="v">Up to $808/month for a household of 3, depending on income.</span></div>
+      <div class="apply"><strong>Apply:</strong> <a href="https://epass.nc.gov" target="_blank" rel="noopener">epass.nc.gov</a> or your county DSS office — usually decided within 30 days, faster if money is truly out.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Work First Family Assistance (NC's cash welfare program)</h3><span class="tag money">Monthly cash</span></div>
+      <p>A direct cash payment while you're between jobs, paired with required job-search or training activities — this is also often the official "front door" into free job training.</p>
+      <div class="row"><span class="k">Who qualifies</span><span class="v">Responsible for a child under 19, low/no income, resources under $3,000.</span></div>
+      <div class="row"><span class="k">What you get</span><span class="v">Up to $272/month for a household of 3 — small, but it's real cash, and it's your entry point to NCWorks training funding.</span></div>
+      <div class="row"><span class="k">Heads up</span><span class="v">There's a 5-year lifetime limit on this one and a 24-month limit on the cash-while-working-toward-a-job part — use the training programs in Section 3 aggressively while you have access.</span></div>
+      <div class="apply"><strong>Apply:</strong> Same county DSS visit as SNAP/Medicaid above.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Child support enforcement — making him pay</h3><span class="tag money">Ongoing</span></div>
+      <p>If there's a court order (or once one exists), NC Child Support Services can force payment without you having to fight him directly:</p>
+      <div class="row"><span class="k">At 90 days late</span><span class="v">His driver's license and any professional/occupational license can be suspended until he pays or sets up a payment plan.</span></div>
+      <div class="row"><span class="k">Also available</span><span class="v">Automatic wage garnishment the moment he has a job, interception of his tax refunds, and — for willful, repeated non-payment — referral for contempt of court (which can mean jail time).</span></div>
+      <div class="apply"><strong>Apply:</strong> <a href="https://ncchildsupport.ncdhhs.gov" target="_blank" rel="noopener">ncchildsupport.ncdhhs.gov</a> — if there's no court order yet, this office can help establish one, not just enforce an existing one. <strong>No divorce is required to do any of this</strong> — a child support case is a completely separate legal action from a divorce.</div>
+      <div class="note"><strong>"He refuses to work" doesn't mean the court sets support at $0.</strong> If a judge finds he's voluntarily unemployed in bad faith — turning down jobs, not genuinely looking, timing it around this case — NC law lets the court calculate support based on what he's <em>capable</em> of earning (his real work history, skills, and local job market), not what he claims to make. This is exactly the kind of thing to tell the Child Support Services caseworker and Legal Aid, in those words, right away.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Earned Income Tax Credit + Child Tax Credit</h3><span class="tag money">Once you have any job</span></div>
+      <p>Not something to apply for separately — it's claimed automatically when she files taxes, but it's worth planning around because the numbers are large.</p>
+      <div class="row"><span class="k">Real example</span><span class="v">A single parent with 2 kids earning around $25,000/year gets roughly $7,316 (EITC) plus up to $3,400 (refundable Child Tax Credit) back at tax time — about $10,700 combined.</span></div>
+      <div class="note">File taxes every year even in a low-income year — this money is only claimed by filing, and free tax-prep help (VITA sites) exists specifically for exactly this income range. Search "VITA free tax prep near me."</div>
+    </div>
+  </section>
+
+  <!-- 2 HEALTH -->
+  <section id="health">
+    <div class="sec-head"><span class="sec-num">Two</span><h2>Health coverage</h2></div>
+    <p class="sec-sub">North Carolina expanded Medicaid in 2023 — coverage is much easier to get now than it used to be.</p>
+
+    <div class="prog">
+      <div class="prog-head"><h3>NC Medicaid — for her</h3><span class="tag money">Full health coverage</span></div>
+      <div class="row"><span class="k">Income limit</span><span class="v">About $2,489/month for a household of 2 counted adults — she's very likely well under this with no income right now.</span></div>
+      <div class="row"><span class="k">What it covers</span><span class="v">Doctor visits, hospital care, mental health care, prescriptions — no monthly premium.</span></div>
+      <div class="apply"><strong>Apply:</strong> Same ePASS/county DSS application as SNAP.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>NC Medicaid for Children</h3><span class="tag money">Both kids, 14 &amp; 17</span></div>
+      <p>Children qualify at a much higher income level than adults — around 216% of the federal poverty line — so both kids are almost certainly covered even if her own household income rises somewhat as she starts working.</p>
+      <div class="apply"><strong>Apply:</strong> Same application, covers the whole household at once.</div>
+    </div>
+  </section>
+
+  <!-- 3 TRAINING -->
+  <section id="training">
+    <div class="sec-head"><span class="sec-num">Three</span><h2>Job training — paid for</h2></div>
+    <p class="sec-sub">This is the section that actually changes her situation long-term, not just bridges it. Twenty years as a homemaker is a real, named eligibility category — use it.</p>
+
+    <div class="prog">
+      <div class="prog-head"><h3>"Displaced Homemaker" status at NCWorks</h3><span class="tag training">Unlocks funding</span></div>
+      <p>Federal job-training law (WIOA) explicitly lists <strong>displaced homemakers</strong> as a priority category for its "Dislocated Worker" funding — right alongside people who were laid off. Twenty years out of paid work raising a family qualifies her by definition.</p>
+      <div class="row"><span class="k">What it pays for</span><span class="v">Tuition, fees, books, tools/supplies, and — notably — transportation and childcare while she's in training.</span></div>
+      <div class="apply"><strong>Apply:</strong> In person at an NCWorks Career Center (<a href="https://www.ncworks.gov" target="_blank" rel="noopener">ncworks.gov</a>) — say "displaced homemaker" out loud, it's the exact term the system is built around. Usually 2-8 weeks to get training approved and funded.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>NC Community College Displaced Homemaker Program</h3><span class="tag training">35 locations statewide</span></div>
+      <p>A parallel, older program built specifically for exactly her situation — job counseling, training, and job-placement help, run out of local community colleges.</p>
+      <div class="apply"><strong>Apply:</strong> Contact the nearest NC community college and ask for their Displaced Homemaker Program office.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Short-term credential funding (Propel NC / Short-Term Workforce Development Grant)</h3><span class="tag training">Up to free</span></div>
+      <p>North Carolina specifically funds fast, job-ready certificates (CNA, HVAC, welding, medical billing, IT support, etc.) that don't require a 2-year degree.</p>
+      <div class="row"><span class="k">What it pays</span><span class="v">Up to $750 per course toward short-term, non-credit workforce training.</span></div>
+      <div class="apply"><strong>Apply:</strong> Through the community college's own workforce/continuing-education office when enrolling in a short-term program.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Finish Line Grant</h3><span class="tag training">Up to $1,000/semester</span></div>
+      <p>An emergency hardship grant for community college students — covers gaps books/tuition/transportation leave behind. No minimum progress requirement anymore (that rule was dropped in 2025).</p>
+      <div class="apply"><strong>Apply:</strong> Through the financial aid office at whichever NC community college she enrolls in.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Federal Pell Grant</h3><span class="tag training">If pursuing a degree/diploma</span></div>
+      <p>If she chooses a longer program (a 1-year diploma or 2-year associate degree, e.g. nursing, medical assisting, accounting) rather than a short certificate, the Pell Grant is federal money that doesn't need to be paid back.</p>
+      <div class="apply"><strong>Apply:</strong> File the FAFSA (<a href="https://studentaid.gov" target="_blank" rel="noopener">studentaid.gov</a>) — free, takes about 30 minutes, needed regardless of which school she picks.</div>
+    </div>
+  </section>
+
+  <!-- 4 HOUSING -->
+  <section id="housing">
+    <div class="sec-head"><span class="sec-num">Four</span><h2>Housing &amp; utilities</h2></div>
+    <p class="sec-sub">Weaker right now than the other categories — be realistic about timelines here, and lean on 211 for anything urgent.</p>
+
+    <div class="prog">
+      <div class="prog-head"><h3>LIEAP (heating) &amp; Crisis Intervention Program</h3><span class="tag money">$300–$600</span></div>
+      <p>LIEAP is a once-a-year heating payment; the Crisis Intervention Program (CIP) is for an active emergency (heat or cooling already cut off or about to be) and runs year-round.</p>
+      <div class="row"><span class="k">LIEAP amount</span><span class="v">$300–$500, one-time payment toward heating costs.</span></div>
+      <div class="row"><span class="k">CIP amount</span><span class="v">Up to $600/year, available anytime there's a real heating/cooling emergency — don't wait for the LIEAP season if the heat is already off.</span></div>
+      <div class="apply"><strong>Apply:</strong> Same county DSS office, or <a href="https://epass.nc.gov" target="_blank" rel="noopener">epass.nc.gov</a>.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Section 8 / Housing Choice Voucher</h3><span class="tag training">Long waitlist — join now anyway</span></div>
+      <p>Covers part of the rent on a private apartment, run by the local housing authority for whichever county/city she'd live in. Being honest: most North Carolina lists (Raleigh, Durham, Charlotte, Greensboro) have been closed for years, and this won't help in the next few months.</p>
+      <div class="note">Worth doing anyway: get on the list now even if it's a multi-year wait — the sooner her name is on it, the sooner it pays off. Find the right housing authority via HUD's PHA locator.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>211 — for anything urgent right now</h3><span class="tag money">Same day</span></div>
+      <p>North Carolina's statewide emergency rental-assistance program isn't currently funded/open, so 211 is the real front door to whatever local churches, nonprofits, and county emergency funds exist for rent, a utility shutoff notice, or emergency shelter.</p>
+      <div class="apply"><strong>Call:</strong> 211, or 1-888-892-1162.</div>
+    </div>
+  </section>
+
+  <!-- 5 KIDS -->
+  <section id="kids">
+    <div class="sec-head"><span class="sec-num">Five</span><h2>Help for the kids directly</h2></div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Free / Reduced-Price School Meals</h3><span class="tag money">Free at your income level</span></div>
+      <p>At 130% of the poverty line or below, meals are completely free; up to 185% they're reduced-price (and NC currently makes reduced-price meals free too). A household of 3 at or under roughly $3,575/month qualifies for free meals outright.</p>
+      <div class="apply"><strong>Apply:</strong> A paper application from each kid's school front office — takes five minutes, good for the whole school year.</div>
+    </div>
+
+    <div class="note">Child care subsidy exists in NC up through age 17, but it's built around covering the cost of supervision while a parent works or trains — with a 14- and 17-year-old, this is a lower priority than for a family with younger kids. Worth a quick mention to her NCWorks counselor if after-school supervision becomes a real obstacle to taking a training schedule, but not something to chase first.</div>
+  </section>
+
+  <!-- 6 LEGAL -->
+  <section id="legal">
+    <div class="sec-head"><span class="sec-num">Six</span><h2>Free legal help</h2></div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Legal Aid of North Carolina</h3><span class="tag training">Free, statewide</span></div>
+      <p>Free civil legal help for low-income residents — offices in all 100 counties. Directly relevant here: getting a child support order established (if one doesn't exist yet) or enforced harder, and custody matters.</p>
+      <div class="row"><span class="k">Income limit</span><span class="v">Generally 125–200% of the poverty line — likely qualifies given no current income.</span></div>
+      <div class="apply"><strong>Call:</strong> 1-866-219-5262 (toll-free helpline) or apply online at legalaidnc.org.</div>
+    </div>
+
+    <div class="note"><strong>No divorce yet, and no money to file — neither one blocks anything above.</strong> Child support, Medicaid, SNAP, Work First, and job training are all available whether or not a divorce has happened. Separately, two more things worth knowing right now:</div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Post-Separation Support (temporary spousal support)</h3><span class="tag money">Monthly, while separated</span></div>
+      <p>Since she has no income and he either has one or could, NC law lets a "dependent spouse" ask the court for temporary monthly support <em>during the separation</em> — this is separate from child support and separate from the eventual divorce. It directly fits a spouse who's unemployed/underemployed with a spouse who refuses to work: the same bad-faith/imputed-income standard used for child support applies here too.</p>
+      <div class="note"><strong>One real deadline to know:</strong> a claim for post-separation support or alimony has to be filed <em>before</em> the absolute divorce is finalized, or the right to ask for it is gone for good. NC also requires a full year of separation before either of them can even file for the divorce itself — so there's no need to rush the divorce, but this is exactly why it's worth opening this claim with Legal Aid or the court now rather than waiting.</div>
+      <div class="apply"><strong>Ask about this by name</strong> — "post-separation support" — when she calls Legal Aid of NC above; it isn't automatic, someone has to file for it.</div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Can't afford the court filing fee — Petition to Proceed as an Indigent</h3><span class="tag training">Free waiver form</span></div>
+      <p>Court filing fees (around $225, plus a $30 service fee) are often the exact thing blocking someone with no income from filing anything — a divorce, a child support action, or a request for post-separation support. North Carolina has a standard form for exactly this.</p>
+      <div class="row"><span class="k">Form</span><span class="v">AOC-G-106, "Petition to Sue as an Indigent" — filed at no cost, alongside whatever she's filing.</span></div>
+      <div class="row"><span class="k">Who qualifies</span><span class="v">Household income at or below 125% of the poverty line, or already approved for SNAP, Work First, or Medicaid — she's likely to qualify automatically on that second test alone.</span></div>
+      <div class="row"><span class="k">What it waives</span><span class="v">The filing fee, the service fee, and the cost of certified copies — usually approved the same day by the court clerk.</span></div>
+      <div class="apply"><strong>Get the form</strong> from the Clerk of Court's office in Nash County, or ask Legal Aid to help prepare it alongside whatever she's filing.</div>
+    </div>
+  </section>
+
+  <!-- 7 OTHER -->
+  <section id="other">
+    <div class="sec-head"><span class="sec-num">Seven</span><h2>Phone &amp; other savings</h2></div>
+
+    <div class="prog">
+      <div class="prog-head"><h3>Lifeline</h3><span class="tag money">~$9.25/month off</span></div>
+      <p>A monthly discount on either a phone plan or an internet plan (not both) — automatic qualification if she's already approved for SNAP or Medicaid, so apply for this right after those come through.</p>
+      <div class="apply"><strong>Apply:</strong> <a href="https://www.getinternet.gov" target="_blank" rel="noopener">getinternet.gov</a> (the FCC's National Verifier).</div>
+    </div>
+  </section>
+
+  <!-- 8 SKIP -->
+  <section id="skip">
+    <div class="sec-head"><span class="sec-num">Eight</span><h2>What doesn't apply (save your time)</h2></div>
+    <div class="note skip"><strong>Unemployment Insurance does not apply here.</strong> It replaces wages for someone who recently lost a paying job — since she's been a homemaker without a recent paycheck, there's no work history for it to calculate a benefit from. Don't spend time on this one; the Work First + SNAP + Medicaid combination above is the right substitute.</div>
+  </section>
+
+  <!-- 9 CONTACTS -->
+  <section id="contacts">
+    <div class="sec-head"><span class="sec-num">Nine</span><h2>Quick-reference phone numbers</h2></div>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="who">Nash County DSS</div><div class="what">SNAP, Medicaid, Work First, LIEAP/CIP</div><div class="how">252-459-9818<br>120 W Washington St, Nashville, NC 27856</div></div>
+      <div class="contact-card"><div class="who">NC Child Support Services</div><div class="what">Establish or enforce a support order</div><div class="how">ncchildsupport.ncdhhs.gov</div></div>
+      <div class="contact-card"><div class="who">NCWorks Career Center</div><div class="what">Say "displaced homemaker" — job training funding</div><div class="how">ncworks.gov</div></div>
+      <div class="contact-card"><div class="who">Legal Aid of NC</div><div class="what">Free help — child support, custody</div><div class="how">1-866-219-5262</div></div>
+      <div class="contact-card"><div class="who">211 (NC 211)</div><div class="what">Food banks, emergency rent/utility help, shelter</div><div class="how">Dial 211</div></div>
+      <div class="contact-card"><div class="who">Lifeline / Internet discount</div><div class="what">Phone or internet bill discount</div><div class="how">getinternet.gov</div></div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <strong>One step at a time.</strong> You don't need to do all nine sections this month — the "Start this week" list at the top is the whole job for now. Everything else here will still be true in three months, six months, a year. The system is slow and the forms are tedious, but every one of these is real money or real help that exists specifically for a situation like this one.
+  </div>
+
+  <footer>
+    <p>Program rules, income limits, and dollar amounts current as of December 2026 and subject to change at the next state/federal budget cycle — if a number here doesn't match what an office tells you, trust the office; ask them what changed. This document is a starting map, not legal or financial advice.</p>
+  </footer>
+
+</div>
